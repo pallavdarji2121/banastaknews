@@ -104,3 +104,8 @@ SQL: run supabase/patch_v11.sql (jobs, mandi_rates). New: pretty Diwali card wit
 - Rates are copied automatically from https://www.apmcdeesa.com/ – 3 yards: **ડીસા** (main), **ડીસા – વી.જે.પટેલ (શાકભાજી)**, **ભીલડી** – with the APMC date. Parser: lib/apmcParse.ts, sync: lib/mandiSync.ts.
 - When it runs: Vercel Cron daily 10:30 IST (/api/mandi-sync, needs CRON_SECRET env) + visitors' browsers ping it (max every 90 min, 6am–10pm IST). Admin → માર્કેટયાર્ડ ભાવ has a status box and a "હમણાં સિંક કરો" button; manual entry still works.
 - /mandi shows one table per yard (same order as APMC), date chip, ▲▼ vs previous day, "old prices" warning if APMC hasn't updated, WhatsApp share per table. If APMC changes its site layout the sync reports an error and the old rates stay.
+
+## v20 – big uploads on Vercel
+- Problem: on Vercel a server-action/function request cannot be larger than ~4.5 MB, so reels/videos/PDF (27 MB) never finished uploading (worked locally, hung on banastak.com).
+- Fix: videos (reels admin + reporter, news video) and the e-paper PDF now upload **directly from the browser to Supabase Storage** with a progress bar (app/DirectUpload.tsx + lib/directUpload.ts signed upload URL). Only the small file link is sent to the server. Limit stays 50 MB (bucket limit).
+- Needs the env var SUPABASE_SERVICE_ROLE_KEY on Vercel (used to create the signed upload link).
