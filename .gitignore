@@ -4,3 +4,6 @@ node_modules
 .env.*
 !.env.example
 reporters-credentials.txt
+/dist/
+.vinext/
+.cloudflare/
