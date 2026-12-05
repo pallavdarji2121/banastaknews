@@ -17,11 +17,16 @@ export default defineConfig({
     name: "banastaknews",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-05",
+
+    workersDev: false,
+    previewUrls: false,
+
     assets: {
       htmlHandling: "none",
       notFoundHandling: "none",
       runWorkerFirst: ["/*", "!/_next/static/*", "!/*/_next/static/*"],
     },
+
     env: {
       ...responseStore.applicationWorker.env,
       ASSETS: bindings.assets(),
