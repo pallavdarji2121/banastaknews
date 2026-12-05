@@ -14,7 +14,7 @@ export const responseStoreServiceBinding = responseStore.serviceBindingWorker;
 export default defineConfig({
   worker: defineWorker({
     ...responseStore.applicationWorker,
-    name: "banas-tak",
+    name: "banastaknews",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-05",
     assets: {
