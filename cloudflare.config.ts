@@ -22,7 +22,7 @@ export default defineConfig({
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-05",
 
-    workersDev: false,
+    workersDev: true,
     previewUrls: false,
 
     assets: {
