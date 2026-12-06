@@ -1,7 +1,6 @@
 
 import { bindings, defineConfig, defineWorker } from "cf/config";
 import { loadEnv } from "vite";
-import { createWorkersResponseStoreServiceBindingConfig } from "@vinext/cloudflare/cache/config";
 
 // Explicitly load production environment variables
 const productionEnv = loadEnv("production", process.cwd(), "");
@@ -17,23 +16,8 @@ if (!siteUrl || !supabaseUrl || !supabaseAnonKey) {
   );
 }
 
-// Configure existing Response Store
-const responseStore =
-  await createWorkersResponseStoreServiceBindingConfig({
-    worker: {
-      name: "banas-tak-response-store",
-      compatibilityDate: "2026-12-05",
-    },
-    bucket: "banas-tak-response-store-cache-bodies",
-  });
-
-export const responseStoreServiceBinding =
-  responseStore.serviceBindingWorker;
-
 export default defineConfig({
   worker: defineWorker({
-    ...responseStore.applicationWorker,
-
     name: "banastaknews",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-05",
@@ -52,11 +36,12 @@ export default defineConfig({
     },
 
     env: {
-      ...responseStore.applicationWorker.env,
-
       // Existing bindings
       ASSETS: bindings.assets(),
       IMAGES: bindings.images(),
+
+      VINEXT_KV_CACHE: bindings.kv(),
+
 
       // Production public configuration
       NEXT_PUBLIC_SITE_URL: bindings.text(siteUrl),
